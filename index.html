@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Node Space News</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0b1422;
+ --panel:#121f32;
+ --panel2:#17243a;
+ --orange:#ff4d00;
+ --white:#fff;
+ --muted:#9ba9bb;
+ --line:#ffffff18;
+}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Inter,system-ui,sans-serif;
+ min-height:100vh;
+}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+header{
+ height:66px;position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;background:#0b1422ee;
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(14px);
+}
+.logo{font:16px Audiowide,sans-serif;letter-spacing:1px}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:12px;color:#b9c3d1}
+nav a:hover,nav a.active{color:var(--orange)}
+.menu-btn{
+ display:none;background:none;border:1px solid var(--line);
+ color:white;padding:8px 12px;border-radius:6px
+}
+main{max-width:1250px;margin:auto;padding:35px 5% 70px}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:17px;
+}
+h1,h2,h3{font-weight:600}
+.section-head h2{font-size:19px}
+.section-head a{font-size:11px;color:var(--orange)}
+.eyebrow{
+ font-size:10px;letter-spacing:2px;color:var(--orange);
+ font-weight:700;margin-bottom:12px
+}
+.hero{
+ display:grid;grid-template-columns:1.5fr 1fr;
+ min-height:340px;border-radius:12px;overflow:hidden;
+ background:var(--panel2);margin-bottom:42px;
+}
+.hero-image{
+ background:linear-gradient(0deg,#07101caa,transparent),
+ url('https://images.unsplash.com/photo-1517976487492-5750f3195933?w=1200')
+ center/cover;min-height:340px;
+}
+.hero-content{padding:30px;display:flex;flex-direction:column;justify-content:center}
+.hero-content h1{font-size:clamp(24px,3vw,38px);line-height:1.2;margin-bottom:15px}
+.meta{font-size:11px;color:var(--muted);margin-top:12px}
+.tag{font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1.5px}
+.btn{
+ display:inline-block;background:var(--orange);color:white;
+ border:0;border-radius:4px;padding:11px 16px;
+ font-size:11px;font-weight:700;margin-top:20px;width:max-content
+}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:8px;overflow:hidden;transition:.2s
+}
+.card:hover{transform:translateY(-3px);border-color:#ff4d0066}
+.card img{width:100%;height:165px;object-fit:cover;display:block}
+.card-body{padding:16px}
+.card h3{font-size:14px;line-height:1.5;margin-top:9px}
+.card p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+.block{margin-bottom:43px}
+.launch-list{display:grid;gap:10px}
+.launch{
+ display:flex;align-items:center;gap:16px;
+ padding:16px;background:var(--panel);
+ border:1px solid var(--line);border-radius:7px
+}
+.launch-icon{
+ width:42px;height:42px;background:#ff4d0019;
+ display:grid;place-items:center;border-radius:6px;
+ color:var(--orange);font-size:20px
+}
+.launch-info{flex:1}
+.launch-info h3{font-size:13px;margin-bottom:5px}
+.launch-info p{font-size:10px;color:var(--muted)}
+.status{font-size:9px;color:#ffb38f;border:1px solid #ff4d0055;padding:6px 9px;border-radius:30px}
+.ticker{
+ background:#101c2d;border-block:1px solid var(--line);
+ padding:12px 5%;display:flex;gap:18px;align-items:center;
+ overflow:hidden;font-size:10px
+}
+.ticker strong{color:var(--orange);white-space:nowrap}
+.ticker span{color:#c5cfdb;white-space:nowrap}
+.page-title{font:27px Audiowide,sans-serif;margin-bottom:10px}
+.page-desc{font-size:12px;color:var(--muted);margin-bottom:28px;line-height:1.7}
+.category-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.category-list button{
+ background:var(--panel);color:#c7d0dd;border:1px solid var(--line);
+ padding:9px 13px;border-radius:30px;font-size:10px
+}
+.category-list button.active{background:var(--orange);color:white}
+.article-layout{max-width:800px;margin:auto}
+.article-layout img{width:100%;max-height:420px;object-fit:cover;border-radius:9px;margin:20px 0}
+.article-layout h1{font-size:30px;line-height:1.3}
+.article-layout p{font-size:14px;color:#c5cfdb;line-height:1.9;margin:18px 0}
+footer{
+ border-top:1px solid var(--line);padding:30px 5%;
+ display:flex;justify-content:space-between;gap:20px;
+ color:var(--muted);font-size:10px
+}
+footer .logo{color:white}
+.empty{
+ padding:30px;text-align:center;background:var(--panel);
+ color:var(--muted);border-radius:8px;font-size:12px
+}
+@media(max-width:760px){
+ header{padding:0 18px}
+ .menu-btn{display:block}
+ nav{
+  display:none;position:absolute;top:66px;left:0;right:0;
+  background:#101c2d;padding:18px;flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--line)
+ }
+ nav.open{display:flex}
+ main{padding:25px 18px 50px}
+ .hero{grid-template-columns:1fr}
+ .hero-image{min-height:220px}
+ .hero-content{padding:23px}
+ .news-grid{grid-template-columns:1fr 1fr}
+ .card img{height:120px}
+ .card-body{padding:11px}
+ .card h3{font-size:12px}
+ .launch{gap:10px;padding:12px}
+ footer{flex-direction:column}
+}
+@media(max-width:430px){
+ .news-grid{grid-template-columns:1fr}
+ .card img{height:190px}
+ .page-title{font-size:22px}
+ .launch-info h3{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a href="#home" class="logo" onclick="navigate('home')">NODE SPACE <span>NEWS</span></a>
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ <nav id="navigation">
+  <a href="#home" data-page="home" class="active">Home</a>
+  <a href="#news" data-page="news">Latest News</a>
+  <a href="#launches" data-page="launches">Launches</a>
+  <a href="#companies" data-page="companies">Companies</a>
+  <a href="#exploration" data-page="exploration">Exploration</a>
+  <a href="#technology" data-page="technology">Technology</a>
+  <a href="#about" data-page="about">About</a>
+ </nav>
+</header>
+
+<div class="ticker">
+ <strong>SPACE INDUSTRY</strong>
+ <span>NODE SPACE NEWS | GLOBAL AEROSPACE COVERAGE</span>
+</div>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-image"></div>
+  <div class="hero-content">
+   <div class="eyebrow">TOP STORY</div>
+   <h1>Space industry developments and the latest from orbit.</h1>
+   <p style="font-size:12px;color:#aab7c8;line-height:1.8">
+    Your destination for developments across the global space industry.
+   </p>
+   <a href="#news" class="btn" onclick="navigate('news')">EXPLORE NEWS</a>
+   <div class="meta">NODE SPACE NEWS • FEATURED COVERAGE</div>
+  </div>
+ </div>
+
+ <div class="block">
+  <div class="section-head">
+   <h2>Top Stories</h2>
+   <a href="#news" onclick="navigate('news')">ALL NEWS →</a>
+  </div>
+  <div class="news-grid" id="topStories"></div>
+ </div>
+
+ <div class="block">
+  <div class="section-head">
+   <h2>Upcoming Launches</h2>
+   <a href="#launches" onclick="navigate('launches')">VIEW ALL →</a>
+  </div>
+  <div class="launch-list" id="homeLaunches"></div>
+ </div>
+
+ <div class="block">
+  <div class="section-head">
+   <h2>Latest News</h2>
+   <a href="#news" onclick="navigate('news')">VIEW ALL →</a>
+  </div>
+  <div class="news-grid" id="homeNews"></div>
+ </div>
+</section>
+
+<!-- LATEST NEWS -->
+<section class="page" id="news">
+ <div class="eyebrow">GLOBAL SPACE INDUSTRY</div>
+ <h1 class="page-title">LATEST NEWS</h1>
+ <p class="page-desc">Current developments, announcements and reports from across the aerospace industry.</p>
+ <div class="category-list" id="newsFilters">
+  <button class="active" onclick="filterNews('All',this)">All</button>
+  <button onclick="filterNews('Launches',this)">Launches</button>
+  <button onclick="filterNews('SpaceX',this)">SpaceX</button>
+  <button onclick="filterNews('NASA',this)">NASA</button>
+  <button onclick="filterNews('Industry',this)">Industry</button>
+  <button onclick="filterNews('Technology',this)">Technology</button>
+ </div>
+ <div class="news-grid" id="allNews"></div>
+</section>
+
+<!-- LAUNCHES -->
+<section class="page" id="launches">
+ <div class="eyebrow">MISSION OPERATIONS</div>
+ <h1 class="page-title">LAUNCHES</h1>
+ <p class="page-desc">Launch schedules, mission updates and launch reports.</p>
+ <div class="section-head"><h2>Upcoming Launches</h2></div>
+ <div class="launch-list" id="allLaunches"></div>
+</section>
+
+<!-- COMPANIES -->
+<section class="page" id="companies">
+ <div class="eyebrow">GLOBAL SPACE INDUSTRY</div>
+ <h1 class="page-title">COMPANIES & AGENCIES</h1>
+ <p class="page-desc">News and developments from major space organisations.</p>
+ <div class="news-grid" id="companyGrid"></div>
+</section>
+
+<!-- EXPLORATION -->
+<section class="page" id="exploration">
+ <div class="eyebrow">BEYOND EARTH</div>
+ <h1 class="page-title">SPACE EXPLORATION</h1>
+ <p class="page-desc">Human spaceflight, lunar exploration, Mars missions and deep-space science.</p>
+ <div class="news-grid" id="explorationGrid"></div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="page" id="technology">
+ <div class="eyebrow">ENGINEERING & INNOVATION</div>
+ <h1 class="page-title">TECHNOLOGY</h1>
+ <p class="page-desc">Propulsion, rocket engines, spacecraft systems, engineering and technical investigations.</p>
+ <div class="news-grid" id="technologyGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+ <div class="eyebrow">OUR ORGANISATION</div>
+ <h1 class="page-title">ABOUT NSN</h1>
+ <p class="page-desc">Node Space News covers the global space industry, including launch vehicles, spacecraft, satellites, exploration and aerospace engineering.</p>
+ <div class="card">
+  <div class="card-body">
+   <h2>Our Mission</h2>
+   <p>To provide accessible coverage of developments across the space industry, bringing readers closer to the missions, technology and organisations shaping spaceflight.</p>
+   <br>
+   <h3>Editorial Principles</h3>
+   <p>Accuracy, clear sourcing, transparent corrections and distinguishing confirmed information from speculation.</p>
+   <br>
+   <h3>Contact</h3>
+   <p>Contact details will be published here.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ARTICLE DETAIL -->
+<section class="page" id="article">
+ <div class="article-layout" id="articleContent"></div>
+</section>
+
+</main>
+
+<footer>
+ <div>
+  <div class="logo">NODE SPACE <span style="color:#ff4d00">NEWS</span></div>
+  <p style="margin-top:10px">Global space industry coverage.</p>
+ </div>
+ <div>© 2026 Node Space News. All rights reserved.</div>
+</footer>
+
+<script>
+// DEMONSTRATION CONTENT.
+// Replace with verified news and launch data from a connected source.
+
+const news = [
+ {
+  title:"SpaceX and the future of reusable launch vehicles",
+  category:"SpaceX",
+  description:"Developments in reusable launch systems and commercial spaceflight.",
+  image:"https://images.unsplash.com/photo-1517976487492-5750f3195933?w=800",
+  date:"Sample content",
+  tag:"ROCKETS"
+ },
+ {
+  title:"NASA's continuing exploration of the Moon",
+  category:"NASA",
+  description:"Lunar exploration programmes and the future of human spaceflight.",
+  image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800",
+  date:"Sample content",
+  tag:"EXPLORATION"
+ },
+ {
+  title:"The growing commercial satellite industry",
+  category:"Industry",
+  description:"Commercial satellite systems and their expanding role in orbit.",
+  image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800",
+  date:"Sample content",
+  tag:"SATELLITES"
+ },
+ {
+  title:"Rocket propulsion and next-generation engines",
+  category:"Technology",
+  description:"Engineering developments in propulsion and launch systems.",
+  image:"https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?w=800",
+  date:"Sample content",
+  tag:"ENGINEERING"
+ },
+ {
+  title:"International space station research",
+  category:"Industry",
+  description:"Research and scientific work aboard orbital laboratories.",
+  image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800",
+  date:"Sample content",
+  tag:"SPACE STATIONS"
+ },
+ {
+  title:"The next generation of launch vehicles",
+  category:"Launches",
+  description:"How launch providers are developing new orbital transportation systems.",
+  image:"https://images.unsplash.com/photo-1541185934-01b600ea069c?w=800",
+  date:"Sample content",
+  tag:"LAUNCHES"
+ }
+];
+
+const launches = [
+ {vehicle:"Launch schedule to be announced",provider:"Launch provider TBA",site:"Launch site TBA",status:"Unconfirmed"},
+ {vehicle:"Mission schedule to be announced",provider:"Launch provider TBA",site:"Launch site TBA",status:"Unconfirmed"}
+];
+
+const companies = [
+ ["SpaceX","Commercial launch vehicles and spacecraft."],
+ ["NASA","United States civil space agency."],
+ ["European Space Agency","European intergovernmental space organisation."],
+ ["United Launch Alliance","American launch services provider."],
+ ["Blue Origin","American aerospace manufacturer."],
+ ["Rocket Lab","Launch and space systems company."],
+ ["ISRO","Indian Space Research Organisation."],
+ ["CNSA","China National Space Administration."]
+];
+
+const exploration = [
+ ["Lunar Exploration","Missions and developments involving the Moon."],
+ ["Mars Exploration","Robotic and future human exploration of Mars."],
+ ["Deep Space","Exploration beyond Earth's neighbourhood."],
+ ["Human Spaceflight","Crewed missions and orbital operations."]
+];
+
+const technology = [
+ ["Rocket Propulsion","Rocket engines, propellants and propulsion systems."],
+ ["Reusable Launch Systems","Technologies for recovering and reusing launch vehicles."],
+ ["Spacecraft Engineering","Structures, avionics and spacecraft systems."],
+ ["Launch Safety","Engineering investigations and flight safety."]
+];
+
+function card(item,index){
+ return `<article class="card">
+ <img src="${item.image}" alt="" loading="lazy">
+ <div class="card-body">
+ <span class="tag">${item.tag}</span>
+ <h3>${item.title}</h3>
+ <p>${item.description}</p>
+ <div class="meta">${item.date}</div>
+ <button class="btn" onclick="openArticle(${index})">READ MORE</button>
+ </div></article>`;
+}
+
+function renderNews(){
+ const cards=news.map((n,i)=>card(n,i)).join("");
+ document.getElementById("topStories").innerHTML=news.slice(0,3).map((n,i)=>card(n,i)).join("");
+ document.getElementById("homeNews").innerHTML=news.slice(3,6).map((n,i)=>card(n,i+3)).join("");
+ document.getElementById("allNews").innerHTML=cards;
+}
+
+function renderLaunches(target){
+ document.getElementById(target).innerHTML=launches.map(l=>`
+ <div class="launch">
+  <div class="launch-icon">🚀</div>
+  <div class="launch-info">
+   <h3>${l.vehicle}</h3>
+   <p>${l.provider} • ${l.site}</p>
+  </div>
+  <span class="status">${l.status}</span>
+ </div>`).join("");
+}
+
+function renderSimple(target,items,tag){
+ document.getElementById(target).innerHTML=items.map((item,i)=>`
+ <article class="card">
+  <div class="card-body">
+   <span class="tag">${tag}</span>
+   <h3>${item[0]}</h3>
+   <p>${item[1]}</p>
+  </div>
+ </article>`).join("");
+}
+
+function navigate(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll("nav a").forEach(a=>{
+  a.classList.toggle("active",a.dataset.page===id);
+ });
+ document.getElementById("navigation").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("open");
+}
+
+function filterNews(category,button){
+ document.querySelectorAll("#newsFilters button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const filtered=category==="All"?news:news.filter(n=>n.category===category);
+ document.getElementById("allNews").innerHTML=filtered.length
+ ?filtered.map(n=>card(n,news.indexOf(n))).join("")
+ :'<div class="empty">No stories in this category yet.</div>';
+}
+
+function openArticle(index){
+ const item=news[index];
+ document.getElementById("articleContent").innerHTML=`
+ <div class="eyebrow">${item.tag}</div>
+ <h1>${item.title}</h1>
+ <div class="meta">NODE SPACE NEWS • ${item.date}</div>
+ <img src="${item.image}" alt="">
+ <p>${item.description}</p>
+ <p>This is a demonstration article layout. Verified reporting, source references and publication details will be added when the news publishing system is connected.</p>
+ <button class="btn" onclick="navigate('news')">BACK TO NEWS</button>`;
+ navigate("article");
+}
+
+document.querySelectorAll("nav a").forEach(a=>{
+ a.addEventListener("click",e=>{
+  e.preventDefault();
+  navigate(a.dataset.page);
+  history.replaceState(null,"","#"+a.dataset.page);
+ });
+});
+
+renderNews();
+renderLaunches("homeLaunches");
+renderLaunches("allLaunches");
+renderSimple("companyGrid",companies,"ORGANISATION");
+renderSimple("explorationGrid",exploration,"EXPLORATION");
+renderSimple("technologyGrid",technology,"TECHNOLOGY");
+
+</script>
+</body>
+</html>
